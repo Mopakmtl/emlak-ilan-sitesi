@@ -1,0 +1,48 @@
+@model IEnumerable<EmlakIlanSitesi.Models.Ilan>
+@{
+    ViewData["Title"] = "İlanlarım";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-bluegray"><i class="bi bi-list me-2"></i>İlanlarım</h3>
+        <a asp-action="Create" class="btn btn-bluegray"><i class="bi bi-plus-circle me-1"></i>Yeni İlan</a>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Henüz ilanınız bulunmamaktadır.</div>
+    }
+    <div class="row">
+        @foreach (var ilan in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    @if (ilan.IlanResimler != null && ilan.IlanResimler.Any())
+                    {
+                        <img src="@ilan.IlanResimler.First().Yol" class="card-img-top" style="height:200px;object-fit:cover;" alt="Resim" />
+                    }
+                    else
+                    {
+                        <div class="card-img-top d-flex align-items-center justify-content-center bg-bluegray-soft text-bluegray" style="height:200px;">
+                            <i class="bi bi-image display-4"></i>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="fw-bold text-bluegray">@ilan.Baslik</h5>
+                        <p class="property-price">@ilan.Fiyat.ToString("N0") TL</p>
+                        <div class="d-flex justify-content-between text-muted mb-2">
+                            <span><i class="bi bi-house me-1"></i>@ilan.Metrekare m²</span>
+                            <span><i class="bi bi-door-open me-1"></i>@ilan.OdaSayisi+1</span>
+                            <span><i class="bi bi-geo-alt me-1"></i>@ilan.Sehir</span>
+                        </div>
+                        <span class="badge @(ilan.Tip == "Kiralik" ? "bg-warning text-dark" : "bg-success")">@ilan.Tip</span>
+                    </div>
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between">
+                        <a asp-action="Details" asp-route-id="@ilan.Id" class="btn btn-sm btn-bluegray"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@ilan.Id" class="btn btn-sm btn-outline-bluegray"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@ilan.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')"><i class="bi bi-trash"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

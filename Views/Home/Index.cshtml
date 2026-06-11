@@ -1,0 +1,74 @@
+﻿@model IEnumerable<EmlakIlanSitesi.Models.Ilan>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+<div class="hero-bluegray mb-4">
+    <div class="container text-center">
+        <h1 class="fw-bold"><i class="bi bi-building me-2"></i>EmlakIlanSitesi</h1>
+        <p class="lead">Hayalinizdeki eve ulaşmanın en kolay yolu</p>
+    </div>
+</div>
+<div class="container">
+    <div class="card p-4 mb-4">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-geo-alt me-1"></i>Şehir</label>
+                <input type="text" name="sehir" class="form-control" placeholder="Şehir ara..." value="@ViewBag.Sehir" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-door-open me-1"></i>Oda Sayısı</label>
+                <select name="odaSayisi" class="form-select">
+                    <option value="">Tümü</option>
+                    @for (int i = 1; i <= 10; i++)
+                    {
+                        <option value="@i" selected="@(ViewBag.OdaSayisi == i)">@i+@(i == 1 ? "0" : (i == 2 ? "1" : (i-1)))</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-tag me-1"></i>Tür</label>
+                <select name="tip" class="form-select">
+                    <option value="">Tümü</option>
+                    <option value="Kiralik" selected="@(ViewBag.Tip == "Kiralik")">Kiralık</option>
+                    <option value="Satilik" selected="@(ViewBag.Tip == "Satilik")">Satılık</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-bluegray w-100"><i class="bi bi-search me-1"></i>Ara</button>
+            </div>
+        </form>
+    </div>
+
+    <h4 class="fw-bold text-bluegray mb-3"><i class="bi bi-list me-2"></i>İlanlar</h4>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">İlan bulunamadı.</div>
+    }
+    <div class="row">
+        @foreach (var ilan in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="badge @(ilan.Tip == "Kiralik" ? "bg-warning text-dark" : "bg-success")">@ilan.Tip</span>
+                            <small class="text-muted"><i class="bi bi-calendar me-1"></i>@ilan.YayinTarihi.ToShortDateString()</small>
+                        </div>
+                        <h5 class="fw-bold text-bluegray">@ilan.Baslik</h5>
+                        <p class="property-price">@ilan.Fiyat.ToString("N0") TL</p>
+                        <p class="card-text text-muted">@(ilan.Aciklama?.Length > 100 ? ilan.Aciklama[..100] + "..." : ilan.Aciklama)</p>
+                        <hr />
+                        <div class="d-flex justify-content-between text-muted">
+                            <span><i class="bi bi-house me-1"></i>@ilan.Metrekare m²</span>
+                            <span><i class="bi bi-door-open me-1"></i>@ilan.OdaSayisi+1</span>
+                            <span><i class="bi bi-geo-alt me-1"></i>@ilan.Sehir</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a asp-controller="Ilan" asp-action="Details" asp-route-id="@ilan.Id" class="btn btn-bluegray w-100"><i class="bi bi-info-circle me-1"></i>Detaylar</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
